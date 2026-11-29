@@ -1,6 +1,6 @@
 ---
 name: setup
-description: One-time install of the Peet Edit engine on this computer (licence key, Python, ffmpeg, browser, AI models), or update it with "update". Also activates or checks the licence ("activate my licence", "licence status") and moves it to another computer ("move my licence", "new laptop", "deactivate this computer"). Run this first after installing the plugin.
+description: One-time install of the Peet Editing OS engine on this computer (licence key, Python, ffmpeg, browser, AI models), or update it with "update". Also activates or checks the licence ("activate my licence", "licence status") and moves it to another computer ("move my licence", "new laptop", "deactivate this computer"). Run this first after installing the plugin.
 argument-hint: "[update | licence | move]"
 user-invocable: true
 ---
@@ -10,7 +10,7 @@ Installs everything the plugin needs into one folder (`PEET_HOME`; Windows `%USE
 `%LOCALAPPDATA%\PeetEdit` for an install from version 0.6.0 or earlier, which keeps working; macOS
 `~/Library/Application Support/PeetEdit`). No admin rights, nothing else on the computer is changed.
 
-Peet Edit needs a **licence key** from the purchase email (it looks like `PEET-XXXX-XXXX-XXXX-XXXX`). One key works
+Peet Editing OS needs a **licence key** from the purchase email (it looks like `PEET-XXXX-XXXX-XXXX-XXXX`). One key works
 on **2 computers**. The engine checks it online about once a day and keeps working **offline for 7 days**. Only the key,
 an anonymous computer id and the computer's name are sent.
 
@@ -47,7 +47,7 @@ While it runs, read its background output every minute or two (or `install.log` 
 lines look like `[5/10] Installing the peet engine...`: give the user one short progress line each time the step number
 changes, never the raw log. When "activating your licence" passes, say "Licence activated" once. The last line is JSON:
 - `"ok":true`: run `peet doctor` and report plainly: ready or not, its `licence` line, and any failing check with its
-  hint. When the JSON has a `skills` path, the full Peet Edit skills were just installed there: tell them to
+  hint. When the JSON has a `skills` path, the full Peet Editing OS skills were just installed there: tell them to
   start a **new Claude session** (Claude loads skills when a session starts), then `/peet:reel` with their
   clips folder (or `/peet:playbook` to pick their style first). If `doctor_ready` is false, name the missing piece and offer to run setup again. Its `notes` are advice, never a
   problem; skip the "peet on PATH" note (the skills always call the wrapper by its full path). With
@@ -93,7 +93,7 @@ changes, never the raw log. When "activating your licence" passes, say "Licence 
    Then: "Not now" → stop politely. "I can't find my key" → "Search your inbox for 'Peet Edit'. Or open
    https://peet-licence.peetedit.workers.dev/find-key and enter your payment ID (it starts with `pay_`, it's in the
    Razorpay receipt email) and the email you paid with", then ask for the key again (that question alone). "I haven't
-   bought it yet" → a licence is needed to use Peet Edit; stop. A pasted key: keep only its letters, digits and
+   bought it yet" → a licence is needed to use Peet Editing OS; stop. A pasted key: keep only its letters, digits and
    dashes. **Never repeat the full key back**; say "the key ending …XXXX".
 4. **Running the installer** above, with the key. It activates the licence right after it installs the engine, before
    the big downloads, so a wrong key is caught in the first few minutes. If the licence server can't be reached, the
@@ -117,7 +117,7 @@ packages only if the engine changed; models, browser and ffmpeg that exist are k
 This frees **this** computer's slot so the key can be activated on another computer.
 1. `peet licence status`. Nothing active here: "This computer doesn't use a licence slot, so there is nothing to free. If
    your key says it's already on 2 computers, run this on one of those, or contact support." Stop.
-2. Ask: "Free this computer's licence slot? Peet Edit stops working here until you activate it again." Options:
+2. Ask: "Free this computer's licence slot? Peet Editing OS stops working here until you activate it again." Options:
    "Yes, free it", "No, keep it".
 3. Yes: `peet licence deactivate`, say its `message`. On the new computer: install the plugin, run
    `/peet:setup`, paste the same key.

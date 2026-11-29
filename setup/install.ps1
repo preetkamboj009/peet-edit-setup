@@ -1,5 +1,5 @@
 <#
-  Peet Edit - one-time installer (Windows 10/11, PowerShell 5.1+). No admin rights; nothing outside PEET_HOME except
+  Peet Editing OS - one-time installer (Windows 10/11, PowerShell 5.1+). No admin rights; nothing outside PEET_HOME except
   PEET_HOME\bin (the `peet` wrapper) added once to the USER Path, so `peet` works in any new PowerShell or cmd window.
   Everything it downloads, caches or unpacks (uv, Python, packages, Chromium, models, temp files) stays inside PEET_HOME.
   Idempotent + resumable: every step checks what is already there. Re-run any time; use -Update to refresh the app.
@@ -110,11 +110,11 @@ function Find-PackageRedirect {
 function Get-PlatformPlan([string]$arch, [int]$build) {
   if ($arch -eq 'ARM64') {
     if ($build -lt 22000) {
-      return @{ ok = $false; msg = "This PC isn't supported yet: on ARM PCs Peet Edit needs Windows 11 (Windows 10 on ARM can't run its 64-bit video tools)." }
+      return @{ ok = $false; msg = "This PC isn't supported yet: on ARM PCs Peet Editing OS needs Windows 11 (Windows 10 on ARM can't run its 64-bit video tools)." }
     }
     return @{ ok = $true; arm = $true; python = 'cpython-3.12-windows-x86_64-none' }
   }
-  if ($arch -ne 'AMD64') { return @{ ok = $false; msg = "This PC isn't supported: Peet Edit needs 64-bit Windows 10 or 11." } }
+  if ($arch -ne 'AMD64') { return @{ ok = $false; msg = "This PC isn't supported: Peet Editing OS needs 64-bit Windows 10 or 11." } }
   return @{ ok = $true; arm = $false; python = 'cpython-3.12-windows-x86_64-none' }
 }
 function Get-MachineArch {
@@ -418,7 +418,7 @@ try {
   $script:LockStream = Lock-Install (Join-Path $State 'install.lock')
   if (-not $script:LockStream) {
     $at = Get-RunningStep $LogFile
-    $msg = 'Another Peet Edit install is already running' + $(if ($at) { " (now at step $at)" } else { '' }) + '.'
+    $msg = 'Another Peet Editing OS install is already running' + $(if ($at) { " (now at step $at)" } else { '' }) + '.'
     Write-Host $msg
     Finish $false @{ step = 'busy'; running = $true; error = $msg; hint = 'Let it finish (its progress is in install.log); run setup again only if it stops.' }
   }
@@ -438,7 +438,7 @@ try {
     Write-Host $msg; Log $msg
     Finish $false @{ step = 'disk'; error = $msg; hint = 'Free up some space (empty the Recycle Bin, delete big downloads), then run setup again.' }
   }
-  if ((-not $ExplicitHome) -and ($Home_ -eq $LegacyHome)) { Info 'keeping your existing install in this folder (Peet Edit 0.6.0 and earlier)' }
+  if ((-not $ExplicitHome) -and ($Home_ -eq $LegacyHome)) { Info 'keeping your existing install in this folder (Peet Editing OS 0.6.0 and earlier)' }
   foreach ($r in (Find-PackageRedirect)) {
     Info "an earlier install from inside the Claude app was redirected by Windows to $r; this install doesn't use it (you can delete that folder)"
   }
@@ -447,7 +447,7 @@ try {
   }
 
   # ---- 2 app ---------------------------------------------------------------------------------------------------
-  Step 'app' 'Getting the Peet Edit app (engine, renderer, playbooks, assets)'
+  Step 'app' 'Getting the Peet Editing OS app (engine, renderer, playbooks, assets)'
   $appDirs = 'engine', 'renderer', 'playbooks', 'assets', 'plugin'
   $before = HashOf @((Join-Path $App 'engine\pyproject.toml'), (Join-Path $App 'engine\uv.lock'))
   if ($AppSource) {
@@ -467,7 +467,7 @@ try {
     if ($rel.gated) {  # the app is only for a licence key: no key, nothing is downloaded
       $key = Get-LicenceKey
       if (-not $key) {
-        $msg = 'A licence key is needed to install Peet Edit.'
+        $msg = 'A licence key is needed to install Peet Editing OS.'
         Write-Host $msg; Log $msg
         Finish $false @{ step = 'licence'; licence_error = 'LICENCE_REQUIRED'; error = $msg; hint = 'Run setup again with the key from your purchase email. Nothing was downloaded.' }
       }
@@ -652,7 +652,7 @@ print(p)
   }
 
   # ---- 11 skills -----------------------------------------------------------------------------------------------
-  Step 'skills' 'The Peet Edit skills for Claude'
+  Step 'skills' 'The Peet Editing OS skills for Claude'
   $skillsHome = if ($SkillsDir) { $SkillsDir } elseif ($env:CLAUDE_CONFIG_DIR) { Join-Path $env:CLAUDE_CONFIG_DIR 'skills' } else { Join-Path $env:USERPROFILE '.claude\skills' }
   $plugSrc = Join-Path $App 'plugin'; $plugDst = Join-Path $skillsHome 'peet'
   $skillsPath = ''

@@ -1,9 +1,9 @@
 {
   "name": "peet-setup",
-  "version": "0.7.2",
-  "description": "Installs Peet Edit: enter your licence key and setup installs the editor and its skills.",
+  "version": "0.7.3",
+  "description": "Installs Peet Editing OS: enter your licence key and setup installs the editor and its skills.",
   "author": {
-    "name": "Peet Edit"
+    "name": "Peet Editing OS"
   },
   "repository": "https://github.com/preetkamboj009/peet-edit-setup"
 }

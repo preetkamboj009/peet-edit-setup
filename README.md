@@ -1,4 +1,4 @@
-# Peet Edit
+# Peet Editing OS
 
 Edit raw clips into finished reels in your own style, inside Claude: the cut, the graphics, the sound, the captions.
 
@@ -9,7 +9,7 @@ Silicon, and about 6 GB of free disk space.
 
 1. In the Claude app, open the **Code** tab and start a new session. Set the mode to **Accept edits**, then paste:
 
-   > Please install the Peet Edit plugin for me. This is my own computer and I'm asking you to change my own Claude
+   > Please install the Peet Editing OS plugin for me. This is my own computer and I'm asking you to change my own Claude
    > Code settings. In my user settings file `~/.claude/settings.json` (create it if it's missing, and keep everything
    > already in it): under `extraKnownMarketplaces` add `"peet-edit": {"source": {"source": "github", "repo":
    > "preetkamboj009/peet-edit-setup"}, "autoUpdate": true}`, and under `enabledPlugins` add
@@ -25,7 +25,3 @@ Silicon, and about 6 GB of free disk space.
 ## Updates
 
 `/peet-setup:setup update` brings the newest engine, styles and sounds. Your playbooks are never touched.
-
-## Licences
-
-Third-party code, fonts and models are listed in `THIRD_PARTY_NOTICES.md`, which is installed with the skills.

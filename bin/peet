@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shim: run the Peet Edit engine from PEET_HOME.
+# Shim: run the Peet Editing OS engine from PEET_HOME.
 home="${PEET_HOME:-${CLAUDE_PLUGIN_OPTION_PEET_HOME:-}}"
 if [ -z "$home" ]; then
   case "$(uname -s 2>/dev/null)" in

@@ -1,18 +1,18 @@
 {
   "name": "peet-edit",
   "owner": {
-    "name": "Peet Edit"
+    "name": "Peet Editing OS"
   },
-  "description": "Peet Edit: build your editing playbook, then edit raw talking-head clips into finished reels.",
+  "description": "Peet Editing OS: build your editing playbook, then edit raw talking-head clips into finished reels.",
   "plugins": [
     {
       "name": "peet-setup",
-      "version": "0.7.2",
-      "description": "Installs Peet Edit with your licence key.",
+      "version": "0.7.3",
+      "description": "Installs Peet Editing OS with your licence key.",
       "source": {
         "source": "archive",
-        "sha256": "0b9cf5fcd53c2fbd66d942b278263bb51441dcc89996f881c88c4efc7bac5b73",
-        "url": "https://github.com/preetkamboj009/peet-edit-setup/releases/download/v0.7.2/peet-setup-0.7.2.zip"
+        "sha256": "967f5478af238241f977b8a2ef4945c259bd94b8cd23925feff78321530cb4f1",
+        "url": "https://github.com/preetkamboj009/peet-edit-setup/releases/download/v0.7.3/peet-setup-0.7.3.zip"
       }
     }
   ]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Peet Edit - one-time installer (macOS arm64 first, Linux best-effort). No sudo, nothing outside PEET_HOME.
+# Peet Editing OS - one-time installer (macOS arm64 first, Linux best-effort). No sudo, nothing outside PEET_HOME.
 # Idempotent + resumable. Re-run any time; --update refreshes the app.
 #
 #   --home DIR         PEET_HOME (default ~/Library/Application Support/PeetEdit)
@@ -105,7 +105,7 @@ platform_problem() {
       local major="${3%%.*}"
       case "$major" in ''|*[!0-9]*) major=0 ;; esac
       if [ "$2" != arm64 ] || [ "$major" -lt 14 ]; then
-        echo "This Mac isn't supported yet: Peet Edit needs an Apple Silicon Mac (M1 or later) on macOS 14 or newer."
+        echo "This Mac isn't supported yet: Peet Editing OS needs an Apple Silicon Mac (M1 or later) on macOS 14 or newer."
       fi ;;
   esac
 }
@@ -270,7 +270,7 @@ fi
 LOCKD="$STATE/install.lock"
 if ! take_lock "$LOCKD"; then
   AT="$(running_step "$LOG")"
-  stop busy "Another Peet Edit install is already running${AT:+ (now at step $AT)}." \
+  stop busy "Another Peet Editing OS install is already running${AT:+ (now at step $AT)}." \
     "Let it finish (its progress is in install.log); run setup again only if it stops."
 fi
 trap 'rm -rf "$LOCKD"' EXIT
@@ -307,7 +307,7 @@ step home "Preparing $HOME_DIR"
 mkdir -p "$HOME_DIR"/{tools,browsers,models/rvm,models/mediapipe,models/yunet,models/hf,playbooks,scratch,cache,sfx}   # sfx = on-demand sound cache (peet sfx fetch); no bulk download
 
 # ---- 2 app
-step app "Getting the Peet Edit app (engine, renderer, playbooks, assets)"
+step app "Getting the Peet Editing OS app (engine, renderer, playbooks, assets)"
 APPDIRS="engine renderer playbooks assets"   # + plugin/ (the full Claude Code plugin) when the app carries it
 hash_of() { cat "$APP/engine/pyproject.toml" "$APP/engine/uv.lock" 2>/dev/null | { shasum -a 256 2>/dev/null || sha256sum; } | cut -d' ' -f1; }
 if [ -n "$APP_SOURCE" ]; then
@@ -325,7 +325,7 @@ else
   KEY=""
   if [ -n "$APP_DOWNLOAD" ]; then  # the app is only for a licence key: no key, nothing is downloaded
     KEY="$(licence_key)"
-    [ -n "$KEY" ] || stop licence "A licence key is needed to install Peet Edit." \
+    [ -n "$KEY" ] || stop licence "A licence key is needed to install Peet Editing OS." \
       "Run setup again with the key from your purchase email. Nothing was downloaded."
   fi
   HAVE_APP="$(cat "$STATE/app.version" 2>/dev/null || true)"; COMPLETE=1
@@ -486,7 +486,7 @@ for n in _template _styles; do
 done
 
 # ---- 11 skills: the full plugin into Claude's skills folder, where Claude Code loads it in place as `peet`
-step skills "The Peet Edit skills for Claude"
+step skills "The Peet Editing OS skills for Claude"
 SKILLS_HOME="${PEET_SKILLS_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills}"
 SKILLS_PATH=""
 if [ -f "$SETUP_DIR/channel.json" ]; then info "beta: the skills come with the beta plugin itself"
