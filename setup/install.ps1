@@ -53,7 +53,7 @@ $WHISPER_REPO = 'mobiuslabsgmbh/faster-whisper-large-v3-turbo'
 $SPKSEG_URL   = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2'
 $SPKSEG_SHA   = '24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488'
 $SPKEMB_URL   = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx'
-$SPKEMB_SHA   = '357a834f702b80161e5b981182c038e18553c1f2ca752ed6cec2052365d4129b'
+$SPKEMB_SHA   = '98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5'
 $TOTAL = 12
 
 # ---- BEGIN home: where PEET_HOME is + the process env (engine/tests/test_home.py runs this block on its own) ---------
@@ -623,7 +623,7 @@ print(p)
   Step 'sounds' 'Sound effects (the UR.FastEditor pack, ~660 MB)'
   $sfxDir = Join-Path $Home_ 'sfx'
   $packs = @(if ($AppSource -or -not $rel -or -not $rel.gated) { } else { $rel.sfx })  # @(): one pack stays a list (PS 5.1)
-  if (-not $packs.Count) { Info 'no sound packs to install (VEOS sounds download on first use)' }
+  if (-not $packs.Count) { Info 'no sound packs to install (the rest of the sound library downloads on first use)' }
   foreach ($p in $packs) {
     $pd = Join-Path $sfxDir ([string]$p.pack); $mark = Join-Path $pd '.installed'
     if ((Test-Path $mark) -and ((Get-Content $mark -Raw).Trim() -eq [string]$p.file) -and -not $Update) { Info "$($p.pack): already in place"; continue }

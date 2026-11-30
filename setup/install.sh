@@ -25,7 +25,7 @@ FACE_URL="https://storage.googleapis.com/mediapipe-models/face_detector/blaze_fa
 SPKSEG_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2"
 SPKSEG_SHA="24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488"
 SPKEMB_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx"
-SPKEMB_SHA="357a834f702b80161e5b981182c038e18553c1f2ca752ed6cec2052365d4129b"
+SPKEMB_SHA="98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5"
 WHISPER_REPO="mobiuslabsgmbh/faster-whisper-large-v3-turbo"
 TOTAL=12
 
@@ -466,7 +466,7 @@ SFX_FILES=""
 if [ -z "$APP_SOURCE" ] && [ -n "${APP_DOWNLOAD:-}" ]; then
   SFX_FILES="$(grep -o '"file"[[:space:]]*:[[:space:]]*"[^"]*"' "$SETUP_DIR/release.json" 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | tr '\n' ' ')"
 fi
-[ -n "${SFX_FILES// /}" ] || info "no sound packs to install (VEOS sounds download on first use)"
+[ -n "${SFX_FILES// /}" ] || info "no sound packs to install (the rest of the sound library downloads on first use)"
 for F in $SFX_FILES; do
   PK="${F#peet-sfx-}"; PK="${PK%-$APP_VERSION.zip}"; PD="$HOME_DIR/sfx/$PK"
   if [ -f "$PD/.installed" ] && [ "$(cat "$PD/.installed")" = "$F" ] && [ "$UPDATE" = 0 ]; then info "$PK: already in place"; continue; fi
