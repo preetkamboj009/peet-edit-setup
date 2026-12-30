@@ -461,7 +461,7 @@ fi
 
 # ---- 9 sounds: the sound packs the release ships (urfast), through the licence server like the app. The catalogue
 # (app/assets/sfx/catalog.json) names their files as <pack>/...; they unpack into PEET_HOME/sfx/<pack>.
-step sounds "Sound effects (the UR.FastEditor pack, ~660 MB)"
+step sounds "Sound effects (~700 MB)"
 SFX_FILES=""
 if [ -z "$APP_SOURCE" ] && [ -n "${APP_DOWNLOAD:-}" ]; then
   SFX_FILES="$(grep -o '"file"[[:space:]]*:[[:space:]]*"[^"]*"' "$SETUP_DIR/release.json" 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | tr '\n' ' ')"

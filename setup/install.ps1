@@ -620,7 +620,7 @@ print(p)
 
   # ---- 9 sounds: the sound packs the release ships (urfast), through the licence server like the app -------------
   # The catalogue (app/assets/sfx/catalog.json) names their files as <pack>/...; they unpack into PEET_HOME\sfx\<pack>.
-  Step 'sounds' 'Sound effects (the UR.FastEditor pack, ~660 MB)'
+  Step 'sounds' 'Sound effects (~700 MB)'
   $sfxDir = Join-Path $Home_ 'sfx'
   $packs = @(if ($AppSource -or -not $rel -or -not $rel.gated) { } else { $rel.sfx })  # @(): one pack stays a list (PS 5.1)
   if (-not $packs.Count) { Info 'no sound packs to install (the rest of the sound library downloads on first use)' }
