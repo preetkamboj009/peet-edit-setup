@@ -7,12 +7,12 @@
   "plugins": [
     {
       "name": "peet-setup",
-      "version": "0.7.7",
+      "version": "0.7.8",
       "description": "Installs Peet Editing OS with your licence key.",
       "source": {
         "source": "archive",
-        "sha256": "4fbda310ccea68a130634bfcdba09d6c2efc6a921fdeb07d451e47a7b9f58427",
-        "url": "https://github.com/preetkamboj009/peet-edit-setup/releases/download/v0.7.7/peet-setup-0.7.7.zip"
+        "sha256": "08edcd15fa8afa237b9dd0cf96dd2cc374888301c9f8d8d4b01a73aca55e1280",
+        "url": "https://github.com/preetkamboj009/peet-edit-setup/releases/download/v0.7.8/peet-setup-0.7.8.zip"
       }
     }
   ]
