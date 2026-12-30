@@ -1,14 +1,14 @@
 {
-  "version": "0.7.8",
+  "version": "0.7.9",
   "download": "https://peet-licence.peetedit.workers.dev/download",
   "sfx": [
     {
       "pack": "urfast",
-      "file": "peet-sfx-urfast-0.7.8.zip"
+      "file": "peet-sfx-urfast-0.7.9.zip"
     },
     {
       "pack": "horror",
-      "file": "peet-sfx-horror-0.7.8.zip"
+      "file": "peet-sfx-horror-0.7.9.zip"
     }
   ]
 }

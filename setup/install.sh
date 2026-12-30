@@ -231,15 +231,30 @@ ffmpeg_pin() { # ffmpeg_pin <ffmpeg|ffprobe> -> "<url> <sha256>" for this platfo
   esac
 }
 UV_BASE="https://github.com/astral-sh/uv/releases/download/$UV_VERSION"
-# The app zip that matches THIS plugin's version: setup/release.json (written by tools/make_dist.py, with the zip's
+# An update must bring the NEWEST release, not the one this copy came with: the public setup plugin's release.json names it.
+# Only its version and sound packs are used (the download address stays ours). Sets REL_JSON to it when it's newer.
+LATEST_URL="https://raw.githubusercontent.com/preetkamboj009/peet-edit-setup/main/setup/release.json"
+newer_release() { # newer_release <this copy's version>
+  local f="$DL/release-latest.json" v
+  mkdir -p "$DL"
+  curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' -o "$f" "$LATEST_URL" 2>>"$LOG" || return 0
+  v="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$f" | head -1)"
+  printf '%s' "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || return 0
+  [ "$v" != "$1" ] && [ "$(printf '%s\n%s\n' "$1" "$v" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)" = "$v" ] || return 0
+  if grep -o '"file"[[:space:]]*:[[:space:]]*"[^"]*"' "$f" | sed 's/.*"\([^"]*\)"$/\1/' | grep -Evq '^[A-Za-z0-9_.-]+\.zip$'; then return 0; fi
+  REL_JSON="$f"; APP_VERSION="$v"; info "a newer version is out: $v"
+}
+# The app zip that matches THIS plugin's version (an update: the newest): setup/release.json (written by tools/make_dist.py, with the zip's
 # sha256), else the release asset named after plugin.json's version (a local build without release.json; no sha).
 # Sets APP_VERSION, APP_URLS (space-separated: first, then mirrors), APP_SHA.
+REL_JSON="$SETUP_DIR/release.json"
 app_release() {
   local rj="$SETUP_DIR/release.json" pj="$SETUP_DIR/../.claude-plugin/plugin.json" r
   APP_DOWNLOAD=""
   if [ -f "$rj" ]; then
     APP_VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$rj" | head -1)"
     APP_DOWNLOAD="$(sed -n 's/.*"download"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$rj" | head -1)"
+    if [ -n "$APP_DOWNLOAD" ] && [ "$UPDATE" = 1 ]; then newer_release "$APP_VERSION"; fi
     if [ -n "$APP_DOWNLOAD" ]; then APP_URLS=""; APP_SHA=""; return 0; fi
     APP_URLS="$(grep -o '"https://[^"]*"' "$rj" | tr -d '"' | tr '\n' ' ')"; APP_URLS="${APP_URLS% }"
     APP_SHA="$(sed -n 's/.*"app_sha256"[[:space:]]*:[[:space:]]*"\([0-9a-f]*\)".*/\1/p' "$rj" | head -1)"
@@ -464,7 +479,7 @@ fi
 step sounds "Sound effects (~700 MB)"
 SFX_FILES=""
 if [ -z "$APP_SOURCE" ] && [ -n "${APP_DOWNLOAD:-}" ]; then
-  SFX_FILES="$(grep -o '"file"[[:space:]]*:[[:space:]]*"[^"]*"' "$SETUP_DIR/release.json" 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | tr '\n' ' ')"
+  SFX_FILES="$(grep -o '"file"[[:space:]]*:[[:space:]]*"[^"]*"' "$REL_JSON" 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | tr '\n' ' ')"
 fi
 [ -n "${SFX_FILES// /}" ] || info "no sound packs to install (the rest of the sound library downloads on first use)"
 for F in $SFX_FILES; do

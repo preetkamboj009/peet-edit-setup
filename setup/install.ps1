@@ -362,12 +362,27 @@ function Remove-UserPath([string]$dir, [string]$keyName = 'Environment') {
   if ($keyName -eq 'Environment') { try { [Environment]::SetEnvironmentVariable('PEET_PATH_REFRESH', $null, 'User') } catch {} }
   return $true
 }
-# The app zip that matches THIS plugin's version: setup/release.json (written by tools/make_dist.py, with the zip's
+# An update must bring the NEWEST release, not the one this copy came with: the public setup plugin's release.json names it.
+# Only its version and sound packs are used (the download address stays ours); unreachable or not newer: $null.
+$LATEST_URL = 'https://raw.githubusercontent.com/preetkamboj009/peet-edit-setup/main/setup/release.json'
+function Get-NewerRelease([string]$mine) {
+  try {
+    $n = (Invoke-WebRequest -Uri $LATEST_URL -UseBasicParsing -TimeoutSec 20 -Headers @{ 'Cache-Control' = 'no-cache' }).Content | ConvertFrom-Json
+    if ([string]$n.version -notmatch '^\d+\.\d+\.\d+$' -or [version][string]$n.version -le [version]$mine) { return $null }
+    foreach ($s in @($n.sfx | Where-Object { $_ })) { if ([string]$s.pack -notmatch '^[\w-]+$' -or [string]$s.file -notmatch '^[\w.-]+\.zip$') { return $null } }
+    return $n
+  } catch { Log "couldn't look up the newest version: $($_.Exception.Message)"; return $null }
+}
+# The app zip that matches THIS plugin's version (an update: the newest): setup/release.json (written by tools/make_dist.py, with the zip's
 # sha256), else the release asset named after plugin.json's version (a local build without release.json; no sha).
 function Get-AppRelease {
   $rj = Join-Path $PSScriptRoot 'release.json'
   if (Test-Path -LiteralPath $rj) {
     $r = Get-Content -LiteralPath $rj -Raw | ConvertFrom-Json
+    if ($r.download -and $Update) {
+      $n = Get-NewerRelease ([string]$r.version)
+      if ($n) { $r.version = $n.version; $r.sfx = $n.sfx; Info "a newer version is out: $($n.version)" }
+    }
     if ($r.download) { return @{ version = [string]$r.version; gated = $true; download = [string]$r.download; urls = @(); sha = ''; sfx = @($r.sfx | Where-Object { $_ }) } }
     return @{ version = [string]$r.version; urls = @($r.app_urls); sha = [string]$r.app_sha256 }
   }

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: One-time install of the Peet Editing OS engine on this computer (licence key, Python, ffmpeg, browser, AI models), or update it with "update". Also activates or checks the licence ("activate my licence", "licence status") and moves it to another computer ("move my licence", "new laptop", "deactivate this computer"). Run this first after installing the plugin.
+description: One-time install of the Peet Editing OS engine on this computer (licence key, Python, ffmpeg, browser, AI models), or update it to the newest version with "update" ("update Peet Editing OS", "Peet ko update karo", "is there a new version?"). Also activates or checks the licence ("activate my licence", "licence status") and moves it to another computer ("move my licence", "new laptop", "deactivate this computer"). Run this first after installing the plugin.
 argument-hint: "[update | licence | move]"
 user-invocable: true
 ---
@@ -27,7 +27,7 @@ below instead of everything about licence keys, and never ask for a key.
 
 **Which part to run:**
 - argument empty → **Install**
-- argument `update` → **Update**
+- argument `update`, or they ask in words to update Peet Editing OS → **Update**
 - argument `licence`, "activate my licence", or any engine command answered `LICENCE_REQUIRED` → **Activate the licence**
 - argument `move`, "move my licence", "new laptop", "deactivate this computer", "free up a device" → **Move my licence**
 - "licence status", "which plan am I on" → run `peet licence status` and say its `line` in plain words.
@@ -100,10 +100,11 @@ changes, never the raw log. When "activating your licence" passes, say "Licence 
    install carries on and tries again at the end.
 
 ## Update (argument `update`)
-**Running the installer** with the update flag and no key. It pulls the newest app version and reinstalls the engine
+**Running the installer** with the update flag and no key. It looks up the newest version, pulls it and reinstalls the engine
 packages only if the engine changed; models, browser and ffmpeg that exist are kept, and the user's own playbooks in
 `PEET_HOME/playbooks` are never touched. Then `peet doctor` and report as above (if `licence_ok` is false, continue with
-**Activate the licence**).
+**Activate the licence**). Say which version they have now (`version` in the doctor's answer) and that a new Claude
+session loads its skills.
 
 ## Activate the licence (argument `licence`, or after `LICENCE_REQUIRED`)
 1. `peet licence status`. If `active: true`: "Your licence is active: <plan> plan, <n> of 2 computers", and stop unless
